@@ -19,7 +19,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly" as const,
       priority: 0.7,
       // 글의 대표 그림도 함께 알린다(구글 이미지 검색)
-      ...(COVERS[a.slug] ? { images: [`${BASE_URL}${coverFor(a.slug, a.title).url.split("?")[0]}`] } : {}),
+      ...(a.shareImage ? { images: [`${BASE_URL}${a.shareImage.url}`] } :
+        COVERS[a.slug] ? { images: [`${BASE_URL}${coverFor(a.slug, a.title).url.split("?")[0]}`] } : {}),
     })),
   ];
 }

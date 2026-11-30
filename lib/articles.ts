@@ -6,6 +6,18 @@
    운영자(스타일리스트) 감수·확장 환영.
 ══════════════════════════════════════════════════════════ */
 
+import { singleDoubleCoat } from "./guides/singleDoubleCoat";
+
+export interface ArticlePhoto {
+  src: string;
+  width: number;
+  height: number;
+  alt: string;
+  title: string;
+  caption: string;
+  href?: string;
+}
+
 export interface Article {
   slug: string;
   category: string;
@@ -17,9 +29,12 @@ export interface Article {
   readingTime: number; // 분
   updated?: string;    // 내용을 고친 날 YYYY-MM-DD (검색엔진에 수정일로 알림)
   content: string;
+  galleries?: Record<string, ArticlePhoto[]>;
+  shareImage?: { url: string; width: number; height: number; alt: string };
 }
 
 export const ARTICLES: Article[] = [
+  singleDoubleCoat,
   {
     slug: "golgyeok-self-check",
     updated: "2026-11-10",

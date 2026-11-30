@@ -1,10 +1,11 @@
 import Link from "next/link";
+import Image from "next/image";
 import SiteFooter from "@/components/SiteFooter";
 import SiteHeader from "@/components/SiteHeader";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { COVERS, coverFor } from "@/lib/covers";
-import { ARTICLES, getArticle } from "@/lib/articles";
+import { ARTICLES, getArticle, type ArticlePhoto } from "@/lib/articles";
 import GuideCTA from "@/components/GuideCTA";
 
 const INK = "#1D1F16";
@@ -15,19 +16,41 @@ const sans = "var(--font-noto-sans), 'Apple SD Gothic Neo', sans-serif";
 
 const BASE_URL = "https://onulfit.com";
 
-/** 본문 속 [보이는 글](/guide/slug) → 다른 가이드 글 링크 */
+const linkStyle = { color: ACC, fontWeight: 700, textDecoration: "underline", textUnderlineOffset: "3px" };
+
 function inline(text: string) {
-  const parts = text.split(/(\[[^\]]+\]\(\/[^)\s]+\))/g);
+  const parts = text.split(/(\[[^\]]+\]\((?:https:\/\/|\/(?!\/))[^)\s]+\))/g);
   return parts.map((part, i) => {
-    const m = part.match(/^\[([^\]]+)\]\((\/[^)\s]+)\)$/);
-    return m ? (
-      <Link key={i} href={m[2]} style={{ color: ACC, fontWeight: 700, textDecoration: "underline", textUnderlineOffset: "3px" }}>
-        {m[1]}
-      </Link>
-    ) : (
-      part
-    );
+    const m = part.match(/^\[([^\]]+)\]\((https:\/\/[^)\s]+|\/(?!\/)[^)\s]+)\)$/);
+    if (!m) return part;
+    return m[2].startsWith("https://")
+      ? <a key={i} href={m[2]} target="_blank" rel="noopener noreferrer" style={linkStyle}>{m[1]}</a>
+      : <Link key={i} href={m[2]} style={linkStyle}>{m[1]}</Link>;
   });
+}
+
+function ArticleGallery({ photos }: { photos: ArticlePhoto[] }) {
+  return (
+    <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 245px), 1fr))", gap: "24px 16px", margin: "18px 0 24px" }}>
+      {photos.map((photo) => {
+        const picture = <Image src={photo.src} alt={photo.alt} width={photo.width} height={photo.height} unoptimized style={{ display: "block", width: "100%", height: "auto", borderRadius: 2 }} />;
+        return (
+          <figure key={photo.src} style={{ margin: 0, maxWidth: photo.width }}>
+            {photo.href ? (
+              <a href={photo.href} target="_blank" rel="noopener noreferrer" style={{ display: "block", ...linkStyle }} aria-label={`${photo.title} 29CM 상품 보기`}>
+                {picture}
+                <span style={{ display: "block", marginTop: 8 }}>{photo.title} ↗</span>
+              </a>
+            ) : picture}
+            <figcaption style={{ fontFamily: sans, color: SUB, fontSize: 14, lineHeight: 1.6, marginTop: 6, wordBreak: "keep-all" }}>
+              {!photo.href && <strong style={{ display: "block", color: INK }}>{photo.title}</strong>}
+              {photo.caption}
+            </figcaption>
+          </figure>
+        );
+      })}
+    </div>
+  );
 }
 
 interface Props {
@@ -43,7 +66,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const a = getArticle(slug);
   if (!a) return { title: "오늘핏" };
   // 글마다 다른 대표 그림(공유 미리보기·검색 결과용)
-  const cover = coverFor(a.slug, a.title);
+  const cover = a.shareImage ?? coverFor(a.slug, a.title);
   const coverImage = { url: cover.url, width: cover.width, height: cover.height, alt: cover.alt };
   return {
     title: a.seoTitle,
@@ -75,6 +98,7 @@ export default async function ArticlePage({ params }: Props) {
 
   const cover = coverFor(a.slug, a.title);
   const hasCover = !!COVERS[a.slug];
+  const shareImage = a.shareImage ?? cover;
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -85,7 +109,7 @@ export default async function ArticlePage({ params }: Props) {
     inLanguage: "ko",
     datePublished: a.date,
     dateModified: a.updated ?? a.date,
-    image: { "@type": "ImageObject", url: `${BASE_URL}${cover.url}`, width: cover.width, height: cover.height },
+    image: { "@type": "ImageObject", url: `${BASE_URL}${shareImage.url}`, width: shareImage.width, height: shareImage.height },
     mainEntityOfPage: `${BASE_URL}/guide/${a.slug}`,
     author: { "@type": "Organization", name: "오늘핏" },
     publisher: { "@type": "Organization", name: "오늘핏", url: BASE_URL },
@@ -126,6 +150,10 @@ export default async function ArticlePage({ params }: Props) {
 
         <div>
           {a.content.split("\n\n").map((p, i) => {
+            const gallery = /^\{\{gallery:([a-z-]+)\}\}$/.exec(p);
+            if (gallery && a.galleries?.[gallery[1]]) {
+              return <ArticleGallery key={i} photos={a.galleries[gallery[1]]} />;
+            }
             const heading = /^(##|###) (.+?)(?: \{#([a-z0-9-]+)\})?$/.exec(p);
             if (heading) {
               const [, level, label, id] = heading;
