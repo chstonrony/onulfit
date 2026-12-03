@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
+import { track } from "@/lib/track";
 import { preload } from "react-dom";
 import s from "./CorridorHero.module.css";
 
@@ -253,23 +255,24 @@ export default function CorridorHero({
       {!videoSrc && <div className={s.grain} aria-hidden />}
       <div className={s.veil} aria-hidden />
 
-      <div className={`${s.copy} ${s.A} ${ending ? s.off : ""}`} aria-hidden={ending}>
-        <p className={`${s.eyebrow} ${s.ko}`}>20대 후반 감성으로 입는 3050 AI 코디</p>
-        <h1 className={s.title}>오늘{" "}<br />뭐 입지?</h1>
-        <p className={s.lead}>수많은 문 앞에서 고민될 때.</p>
-        <button type="button" className={s.pill} onClick={onStart} tabIndex={ending ? -1 : 0}>
-          무료 자가진단 <i aria-hidden>→</i>
-        </button>
-      </div>
-
-      <div className={`${s.copy} ${s.B} ${ending ? "" : s.off}`} aria-hidden={!ending}>
-        <p className={`${s.eyebrow} ${s.ko}`}>20대 후반 감성으로 입는 3050 AI 코디</p>
-        <h2 className={s.title}>그 답은,{" "}<br />오늘핏.</h2>
-        <p className={s.lead}>문 너머, 나에게 맞는 한 벌. 1분이면 열려요.</p>
-        <button type="button" className={s.pill} onClick={onStart} tabIndex={ending ? 0 : -1}>
-          내 한 벌 찾기 <i aria-hidden>→</i>
-        </button>
-        <small className={s.note}>무료 자가진단 · 사진 없이 1분</small>
+      <div className={s.copy}>
+        <div className={s.headlines}>
+          <div className={s.A} aria-hidden={ending}>
+            <p className={`${s.eyebrow} ${s.ko}`}>20대 후반 감성으로 입는 3050 AI 코디</p>
+            <h1 className={s.title}>오늘{" "}<br />뭐 입지?</h1>
+            <p className={s.lead}>내일 입고 싶은 옷 한 벌과 갈 곳을 알려주세요.</p>
+          </div>
+          <div className={s.B} aria-hidden={!ending}>
+            <p className={`${s.eyebrow} ${s.ko}`}>체형과 상황에 맞춘 AI 코디</p>
+            <h2 className={s.title}>그 답은,{" "}<br />오늘핏.</h2>
+            <p className={s.lead}>상의부터 신발까지, 내 체형과 약속에 맞춰 골라봐요.</p>
+          </div>
+        </div>
+        <div className={s.actions}>
+          <button type="button" className={s.pill} onClick={onStart}>무료 자가진단 <i aria-hidden>→</i></button>
+          <Link href="/apply#coat-sample" className={s.sample} onClick={() => track("styling_sample_click", { where: "home_hero" })}>코트 코디 두 벌 보기</Link>
+        </div>
+        <small className={s.note}>자가진단은 사진 없이 약 1분</small>
       </div>
     </section>
   );

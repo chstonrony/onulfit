@@ -2,6 +2,9 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
+import officeCoat from "@/public/lookbook/single-double-coat/single-office.webp";
+import weekendCoat from "@/public/lookbook/single-double-coat/single-weekend.webp";
 import { Message, OutfitRecommendation } from "@/lib/types";
 import { THEMES, DEFAULT_MOOD } from "@/lib/themes";
 import ChatBubble from "@/components/ChatBubble";
@@ -13,7 +16,7 @@ import SituationSelector from "@/components/SituationSelector";
 import dynamic from "next/dynamic";
 import ApplyCTA from "@/components/ApplyCTA";
 import SelfCheckGuide from "@/components/SelfCheckGuide";
-import { Reveal, GyeolSymbol, SectionHead, Marquee } from "@/components/Editorial";
+import { Reveal, SectionHead, Marquee } from "@/components/Editorial";
 import CorridorHero from "@/components/CorridorHero";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
@@ -468,7 +471,6 @@ function WelcomeGuide({
   onDiagnose: () => void;
   profile: Profile | null;
 }) {
-  const sans = "var(--font-noto-sans), 'Apple SD Gothic Neo', sans-serif";
   const hasProfile = !!profile;
 
   return (
@@ -494,15 +496,19 @@ function WelcomeGuide({
         )}
       </div>
 
-      {/* ── 결의 한마디 (결 심볼 + 인용) ── */}
-      <Reveal style={{ marginTop: "30px" }}>
-        <div style={{ display: "flex", gap: "14px", alignItems: "flex-start" }}>
-          <span style={{ paddingTop: "4px" }}><GyeolSymbol size={34} color="var(--t-acc)" /></span>
-          <p style={{ fontFamily: sans, fontWeight: 700, fontSize: "19px", letterSpacing: "-0.04em", lineHeight: 1.55, color: "var(--t-txt)", margin: 0, wordBreak: "keep-all" }}>
-            체형과 퍼스널컬러를 알면, 오늘 뭘 입을지 더는 헤매지 않아요. <span style={{ color: "var(--t-acc)" }}>결과에 맞는 코디까지 바로 알려드려요.</span>
-          </p>
-        </div>
-      </Reveal>
+      <section aria-labelledby="coat-looks" className="mt-7">
+        <h2 id="coat-looks" className="text-[25px] font-extrabold leading-tight tracking-tight">출근할 때 입던 검정 코트,<br />토요일엔 어떻게 입을까?</h2>
+        <p className="mt-2 text-sm leading-relaxed">차콜 스커트와 부츠를 중청 데님과 워커로 바꿔 봤어요. 같은 코트도 밑단과 신발이 만나는 위치에 따라 인상이 달라져요.</p>
+        <Link href="/apply#coat-sample" onClick={() => track("styling_sample_click", { where: "home_looks" })}
+          className="mt-4 block" style={{ color: "var(--t-txt)" }}>
+          <div className="grid grid-cols-2 gap-2">
+            <figure><Image src={officeCoat} alt="검정 코트와 차콜 스커트, 가죽 부츠를 입은 출근 코디" sizes="(max-width: 600px) 44vw, 270px" className="h-auto w-full" /><figcaption className="mt-1 text-sm">출근 · 차콜 스커트</figcaption></figure>
+            <figure><Image src={weekendCoat} alt="같은 코트에 중청 데님과 워커를 입은 주말 코디" sizes="(max-width: 600px) 44vw, 270px" className="h-auto w-full" /><figcaption className="mt-1 text-sm">주말 · 중청 데님</figcaption></figure>
+          </div>
+          <span className="mt-3 block font-bold underline underline-offset-4">두 코디의 핏과 기장 살펴보기 →</span>
+        </Link>
+        <p className="mt-2 text-xs" style={{ color: "var(--t-sub)" }}>오늘핏이 AI로 연출한 착장 예시예요.</p>
+      </section>
 
       {/* ── 흐르는 띠 ── */}
       <div className="-mx-5 lg:-mx-6" style={{ marginTop: "34px", marginBottom: "34px" }}>
@@ -533,6 +539,10 @@ function WelcomeGuide({
       {/* ── 04 스타일 가이드 ── */}
       <Reveal style={{ marginTop: "44px" }}>
         <GuideBanner />
+        <div className="mt-3 flex flex-col gap-1 text-sm font-semibold">
+          <Link className="py-2 underline underline-offset-4" href="/guide/wave-styling">웨이브 체형 겨울 코디 세 가지 →</Link>
+          <Link className="py-2 underline underline-offset-4" href="/guide/single-double-coat">싱글코트와 더블코트, 입었을 때 핏 차이 →</Link>
+        </div>
       </Reveal>
 
       {/* ── 05 1:1 컨설팅 ── */}

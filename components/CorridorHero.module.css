@@ -137,13 +137,16 @@
 }
 .pill i { font-style: normal; font-family: var(--font-grotesk), sans-serif; font-weight: 300; font-size: 19px; }
 .A { opacity: calc(var(--a) * var(--x)); transform: translateY(calc((1 - var(--a)) * 14px)); }
-.A .pill:hover { background: #fff; color: #1D1F16; }
+
 .B { opacity: var(--b); transform: translateY(calc((1 - var(--b)) * 14px)); }
 .B .eyebrow { color: #DDE0A6; }
-.B .pill { background: #fff; border-color: #fff; color: #1D1F16; }
-.B .pill:hover { background: #DDE0A6; border-color: #DDE0A6; }
+.actions .pill { background: #fff; border-color: #fff; color: #1D1F16; }
+.actions .pill:hover { background: #DDE0A6; border-color: #DDE0A6; }
 .note { display: block; margin-top: 10px; font-size: 12px; color: rgba(255,255,255,.62); letter-spacing: -.01em; }
-.off { pointer-events: none; }
+.headlines { display: grid; }
+.headlines > div { grid-area: 1 / 1; align-self: end; }
+.actions { display: flex; align-items: center; flex-wrap: wrap; gap: 0 16px; margin-top: 16px; }
+.actions .pill { margin: 0; }
 
 /* 데스크톱: 모바일과 같은 느낌으로 — 왼쪽 세로 열(약 9:16)을 영상이 위에서 아래까지 채움
    (입력창 86px만 빼고 화면 높이 전체, 제목은 모바일처럼 두 줄) */
@@ -154,4 +157,9 @@
   .copy { left: 32px; right: 32px; bottom: 36px; }
   .title { font-size: clamp(48px, 7.4svh, 62px); }
   .lead { font-size: 15px; }
+}
+
+.sample {
+  display: inline-block; padding: 10px 0; color: #fff;
+  font-size: 14px; font-weight: 600; text-decoration: underline; text-underline-offset: 4px;
 }

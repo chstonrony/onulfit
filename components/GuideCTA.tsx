@@ -33,24 +33,23 @@ export default function GuideCTA({ slug }: { slug: string }) {
         내 체형·퍼스널컬러 무료 자가진단 <span style={{ fontSize: "20px" }}>→</span>
       </Link>
 
-      {/* 1:1 상담 신청 */}
-      {IS_APPLY_READY && (
-        <div style={{ padding: "22px 20px", background: FILL, color: INK, borderRadius: "2px" }}>
-          <span className="ed-label">Consulting · 1:1</span>
-          <p className="ed-accent" style={{ fontSize: "36px", lineHeight: 1, margin: "18px 0 0" }}>
-            1:1 Consulting
-          </p>
-          <p style={{ fontFamily: sans, fontSize: "23px", fontWeight: 800, letterSpacing: "-0.05em", margin: "10px 0 8px", lineHeight: 1.25, wordBreak: "keep-all" }}>
-            혼자 해봐도 헷갈린다면, 직접 봐드릴게요
-          </p>
-          <p style={{ fontFamily: sans, fontSize: "14px", fontWeight: 500, opacity: 0.9, lineHeight: 1.7, margin: "0 0 18px", wordBreak: "keep-all" }}>
-            체형과 어울리는 색을 1:1로 함께 보고, 지금 가진 옷으로 어떻게 입으면 되는지까지 정리해 드려요.
-          </p>
-          <BlockButton href="/apply" tone="ink" onClick={() => track("consult_click", { where: "guide", method: "apply", slug })}>
-            1:1 컨설팅 신청하기
-          </BlockButton>
-        </div>
-      )}
+      <div style={{ padding: "22px 20px", background: FILL, color: INK, borderRadius: "2px" }}>
+        <h2 style={{ fontFamily: sans, fontSize: "23px", lineHeight: 1.3, fontWeight: 800, letterSpacing: "-0.04em" }}>
+          내 옷에 적용하면 어떤 모습일까요?
+        </h2>
+        <p style={{ fontFamily: sans, fontSize: "15px", lineHeight: 1.7, margin: "10px 0 16px", wordBreak: "keep-all" }}>
+          출근할 땐 차콜 스커트와 부츠, 주말엔 중청 데님과 워커. 같은 검정 코트를 입은 두 사진에서 바지 길이와 신발 조합을 비교해 보세요.
+        </p>
+        <BlockButton href="/apply#coat-sample" tone="ink" onClick={() => track("styling_sample_click", { where: "guide", slug })}>
+          검정 코트 출근룩·주말룩 보기
+        </BlockButton>
+        {IS_APPLY_READY && (
+          <Link href="/apply" onClick={() => track("consult_click", { where: "guide", method: "apply", slug })}
+            className="mt-3 inline-block py-2 text-sm font-semibold underline underline-offset-4">
+            남양주 다산 1:1 대면 상담 안내
+          </Link>
+        )}
+      </div>
     </div>
   );
 }

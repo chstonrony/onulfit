@@ -122,11 +122,11 @@ export default function ApplyPage() {
         <Wordmark text="1:1 Styling" size={23} />
         <div style={{ height: "1px", background: INK, margin: "14px 0 22px" }} />
         <h1 style={{ fontFamily: sans, fontSize: "clamp(29px, 8vw, 38px)", fontWeight: 800, letterSpacing: "-0.055em", lineHeight: 1.15, color: INK, margin: 0, wordBreak: "keep-all" }}>
-          오늘핏 스타일 컨설팅 신청
+          내 옷으로 찾는 1:1 스타일 컨설팅
         </h1>
         <p style={{ fontFamily: sans, fontSize: "15px", fontWeight: 500, lineHeight: 1.75, color: SUB, margin: "12px 0 0", wordBreak: "keep-all" }}>
-          체형과 어울리는 색을 1:1로 함께 보고, 당신만의 코디로 번역해 드려요.
-          지금은 포트폴리오 멤버를 먼저 모시고 있어요(사진·후기 동의 시 할인).
+          좋아하는 코트인데 손이 잘 안 가나요? 자주 입는 옷을 기준으로 어떤 상의 길이와 신발이 어울리는지 함께 살펴봐요.
+          {CONSULT_INFO.region}에서 진행하는 대면 상담이며, 비용과 가능한 일정은 신청 후 개별로 안내해 드려요.
         </p>
 
         {/* ── 신청서 바로가기 — 2026-11-20: 휴대폰에서 신청서가 두 화면 아래라 대부분 닿기 전에 나감 ── */}
@@ -142,7 +142,7 @@ export default function ApplyPage() {
                 fontFamily: sans, fontWeight: 700, fontSize: "16px", letterSpacing: "-0.025em",
               }}
             >
-              <span>신청서 바로 쓰기</span>
+              <span>상담 일정·비용 안내 신청</span>
               <span aria-hidden="true">↓</span>
             </a>
             <p style={{ fontFamily: sans, fontSize: "13px", fontWeight: 500, lineHeight: 1.7, color: SUB, margin: "10px 0 0", wordBreak: "keep-all" }}>
@@ -175,6 +175,12 @@ export default function ApplyPage() {
             <p style={{ margin: "14px 0 0", padding: "12px 14px", background: CARD, fontSize: "14px", lineHeight: 1.7 }}>
               <strong>내 옷으로 해보기</strong> · 워커를 신은 채 거울 앞에서 한 걸음 내디뎌 보세요. 앞쪽 밑단이 발등에서 부드럽게 한 번 꺾이고, 뒤쪽은 바닥을 스치지 않을 정도면 좋아요.
             </p>
+            {IS_APPLY_READY && (
+              <a href="#apply-form" onClick={() => track("apply_jump", { where: "coat_sample" })}
+                className="mt-4 inline-block py-2 font-bold underline underline-offset-4" style={{ color: ACCENT }}>
+                내 옷으로 상담받고 싶다면 · 일정과 비용 문의하기 →
+              </a>
+            )}
           </section>
         )}
 

@@ -54,10 +54,12 @@ const labelMono = JetBrains_Mono({
 const PRETENDARD ='"Pretendard Variable", Pretendard, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif';
 
 /* ── 메타데이터 ── */
+const homeTitle = "오늘 뭐 입지? 체형별 코디와 무료 스타일 자가진단 | 오늘핏";
+const homeDescription = "내일 입을 옷이 막막할 때, 가진 옷 한 벌과 갈 곳을 알려주세요. 체형·퍼스널컬러를 무료로 확인하고, 같은 검정 코트로 만든 출근룩과 주말룩을 비교해 보세요.";
+
 export const metadata: Metadata = {
-  title: "오늘핏 OnulFit — 매일 아침, 가장 좋은 버전의 나",
-  description:
-    "오늘핏(OnulFit) — 20대 후반 감성으로 입는 30~50대 여성 AI 패션 코디 서비스. 오늘의 상황을 알려주시면 상의부터 신발까지 딱 맞는 헤드투토 코디를 제안하고, 체형·컬러 1:1 스타일 컨설팅으로 이어드립니다.",
+  title: homeTitle,
+  description: homeDescription,
   keywords: ["오늘핏", "OnulFit", "패션 코디", "AI 스타일링", "여성 패션", "오늘 코디", "패션 추천", "스타일 추천", "퍼스널컬러 진단", "골격 진단", "30대 코디", "40대 코디", "50대 코디", "3050 여성 코디", "데일리룩"],
   authors: [{ name: "오늘핏 OnulFit" }],
   creator: "오늘핏 OnulFit",
@@ -79,17 +81,16 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     url: "https://onulfit.com",
-    title: "오늘 뭐 입지? 그 답은, 오늘핏",
-    description:
-      "문 너머, 나에게 맞는 한 벌. 체형·퍼스널컬러 무료 자가진단 1분, 오늘 상황에 맞는 코디까지 오늘핏이 찾아드려요.",
+    title: homeTitle,
+    description: homeDescription,
     siteName: "오늘핏 OnulFit",
     images: [OG_IMAGE],
     locale: "ko_KR",
   },
   twitter: {
     card: "summary_large_image",
-    title: "오늘 뭐 입지? 그 답은, 오늘핏",
-    description: "문 너머, 나에게 맞는 한 벌. 체형·퍼스널컬러 무료 자가진단 1분.",
+    title: homeTitle,
+    description: homeDescription,
     images: [OG_IMAGE.url],
   },
 
