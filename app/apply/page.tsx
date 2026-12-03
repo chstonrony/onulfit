@@ -2,7 +2,8 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import coatSample from "@/public/lookbook/black-coat-two-looks.webp";
+import officeCoat from "@/public/lookbook/single-double-coat/single-office.webp";
+import weekendCoat from "@/public/lookbook/single-double-coat/single-weekend.webp";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import { track } from "@/lib/track";
@@ -24,6 +25,21 @@ const SOFT = "#F6F5EE";
 const serif = "var(--font-cormorant), Georgia, serif";
 const gowun = "var(--font-gowun), 'Batang', serif";
 const sans = "var(--font-noto-sans), 'Apple SD Gothic Neo', sans-serif";
+
+const COAT_LOOKS = [
+  {
+    image: officeCoat,
+    alt: "검정 싱글코트를 열어 입고 검정 니트에 차콜 롱스커트와 검정 가죽 부츠를 매치한 출근룩",
+    title: "출근룩 · 차콜 스커트와 가죽 부츠",
+    description: "코트 앞을 열면 검정 니트 아래로 차콜 스커트가 보여요. 스커트 밑단이 부츠 목을 덮어 걸을 때도 두 옷 사이가 자연스럽게 이어져요.",
+  },
+  {
+    image: weekendCoat,
+    alt: "턱선 길이의 단발 모델이 검정 싱글코트와 회색 니트, 중청 세미 부츠컷 데님에 검정 워커를 신은 주말룩",
+    title: "주말룩 · 중청 데님과 검정 워커",
+    description: "회색 니트를 중청 데님 안에 넣어 허리선을 살렸어요. 허벅지에 살짝 여유가 있고 무릎 아래로 완만하게 퍼지는 밑단이 워커 발등을 가볍게 덮어요.",
+  },
+];
 
 const STEPS = [
   ["신청서 작성", "아래 신청서를 보내주세요."],
@@ -142,22 +158,20 @@ export default function ApplyPage() {
               검정 코트 한 벌로, 출근룩과 주말룩
             </h2>
             <p style={{ fontSize: "15px", lineHeight: 1.75, color: SUB, margin: "0 0 14px" }}>
-              “출근할 때 입던 검정 코트, 토요일에는 어떻게 입죠?” 어깨선이 살아 있고 깃 안쪽에 배색이 들어간 싱글 롱코트로 두 벌을 입어 봤어요.
+              “출근할 때 입던 검정 코트, 토요일에는 어떻게 입죠?” 출근할 땐 차콜 스커트에, 주말엔 중청 데님에 같은 싱글코트를 걸쳤어요.
             </p>
-            <figure style={{ margin: 0 }}>
-              <Image src={coatSample} alt="같은 검정 롱코트를 입은 두 착장. 왼쪽은 깃을 눕히고 차콜 롱스커트와 검정 부츠를, 오른쪽은 깃을 세우고 여유 있는 연청 일자 데님에 검정 레이스업 워커를 신었어요." sizes="(max-width: 760px) calc(100vw - 40px), 720px" style={{ display: "block", width: "100%", height: "auto", borderRadius: "2px" }} />
-              <figcaption style={{ marginTop: "7px", fontSize: "12px", color: SUB }}>왼쪽은 출근룩, 오른쪽은 주말룩이에요. AI로 연출한 상담 예시 이미지입니다.</figcaption>
-            </figure>
-            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 230px), 1fr))", gap: "14px 24px", marginTop: "18px" }}>
-              <div style={{ borderTop: `1px solid ${BDR}`, paddingTop: "10px" }}>
-                <h3 style={{ margin: 0, fontSize: "17px", fontWeight: 750 }}>출근룩 · 깃을 눕히고, 긴 선을 살려요</h3>
-                <p style={{ margin: "5px 0 0", fontSize: "15px", lineHeight: 1.75 }}>검정 니트에 차콜 일자 롱스커트와 검정 가죽 부츠를 신어요. 단추를 열고 깃을 눕히면 스커트와 부츠가 한 선으로 이어지고, 넓은 코트 안으로 가느다란 실루엣이 보여요.</p>
-              </div>
-              <div style={{ borderTop: `1px solid ${BDR}`, paddingTop: "10px" }}>
-                <h3 style={{ margin: 0, fontSize: "17px", fontWeight: 750 }}>주말룩 · 연청 일자 데님에 검정 워커</h3>
-                <p style={{ margin: "5px 0 0", fontSize: "15px", lineHeight: 1.75 }}>회색 니트에 연청 데님을 입고 코트 뒤깃을 살짝 세워요. 허벅지에 여유를 두고 무릎부터 밑단까지 곧게 떨어지는 바지를 골랐어요. 밑단이 검정 워커의 발등에 가볍게 닿아 둥근 앞코가 보여요.</p>
-              </div>
+            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 240px), 1fr))", gap: "20px 16px" }}>
+              {COAT_LOOKS.map(look => (
+                <figure key={look.title} style={{ margin: 0 }}>
+                  <Image src={look.image} alt={look.alt} sizes="(max-width: 535px) calc(100vw - 40px), (max-width: 760px) calc((100vw - 56px) / 2), 352px" style={{ display: "block", width: "100%", height: "auto", borderRadius: "2px" }} />
+                  <figcaption style={{ marginTop: "10px" }}>
+                    <h3 style={{ margin: 0, fontSize: "17px", fontWeight: 750 }}>{look.title}</h3>
+                    <p style={{ margin: "5px 0 0", fontSize: "15px", lineHeight: 1.75 }}>{look.description}</p>
+                  </figcaption>
+                </figure>
+              ))}
             </div>
+            <p style={{ margin: "10px 0 0", fontSize: "12px", color: SUB }}>두 사진은 오늘핏이 AI로 연출한 상담 예시예요.</p>
             <p style={{ margin: "14px 0 0", padding: "12px 14px", background: CARD, fontSize: "14px", lineHeight: 1.7 }}>
               <strong>내 옷으로 해보기</strong> · 워커를 신은 채 거울 앞에서 한 걸음 내디뎌 보세요. 앞쪽 밑단이 발등에서 부드럽게 한 번 꺾이고, 뒤쪽은 바닥을 스치지 않을 정도면 좋아요.
             </p>
