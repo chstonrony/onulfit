@@ -1,0 +1,41 @@
+.shell {
+  min-height: 100dvh;
+  background: #f6f5ee;
+  color: #24291c;
+  font-family: var(--font-noto-sans), sans-serif;
+  word-break: keep-all;
+}
+.wrap { width: min(100%, 1120px); margin: 0 auto; padding: 20px clamp(16px, 4vw, 48px) 32px; }
+.hero { display: grid; grid-template-columns: 1fr .92fr; gap: clamp(24px, 6vw, 86px); align-items: center; padding: clamp(28px, 5vw, 68px) 0; }
+.intro h1, .noteTitle { font-weight: 800; font-size: clamp(42px, 6.8vw, 86px); line-height: 1.05; letter-spacing: -.065em; margin: 14px 0 22px; }
+.intro h1 span { color: #697344; }
+.kicker { font-family: var(--font-cormorant), Georgia, serif; font-size: 21px; color: #59613b; font-style: italic; }
+.lead, .bottom p, .spread p { color: #515647; line-height: 1.8; font-size: 16px; max-width: 40ch; }
+.textLink { display: inline-block; margin-top: 16px; padding: 6px 0; border-bottom: 1px solid currentColor; color: #4d582f; font-weight: 650; }
+.cover img, .spread img { width: 100%; height: auto; display: block; }
+.cover figcaption, .heading, .row { display: flex; justify-content: space-between; align-items: baseline; gap: 14px; }
+.cover figcaption { font-size: 14px; padding-top: 8px; }
+.cover small, .noteMeta, .row small { color: #626752; font-size: 13px; }
+.section { padding: 24px 0; border-top: 1px solid #7e836f; }
+.heading h2, .bottom h2, .spread h2 { font-size: clamp(20px, 3vw, 29px); font-weight: 750; letter-spacing: -.045em; }
+.heading { margin-bottom: 15px; }
+.heading a { font-size: 14px; white-space: nowrap; }
+.row { padding: 16px 0; border-bottom: 1px solid #cbd0bd; }
+.row strong { font-size: clamp(17px, 2vw, 21px); }
+.row small { display: block; margin-top: 4px; }
+.bottom, .spread { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(18px, 4vw, 46px); }
+.bottom { padding: 26px clamp(18px, 3vw, 34px); background: #e8ebdc; }
+.bottom p, .spread p { margin-top: 8px; }
+.note { padding: 45px 0 12px; max-width: 920px; margin: auto; }
+.noteTitle { font-size: clamp(34px, 5.6vw, 60px); }
+.spread { margin: 24px 0; }
+.spread h2 { margin: 14px 0 5px; font-size: 21px; }
+@media(max-width: 680px) {
+  .wrap { padding-top: 12px; }
+  .hero, .bottom, .spread { grid-template-columns: 1fr; }
+  .hero { gap: 22px; }
+  .intro h1 br { display: none; }
+  .hero h1 { margin: 8px 0 12px; }
+  .intro .textLink { margin-top: 6px; }
+  .bottom { gap: 25px; }
+}

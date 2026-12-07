@@ -11,7 +11,6 @@
 import type { BodyType, ColorType } from "@/lib/profile";
 import { BODY_META, COLOR_META } from "@/lib/profile";
 import { GarmentPhoto, garmentKind, garmentPattern } from "./GarmentArt";
-import { getWConceptUrl } from "@/lib/shopping";
 import { track } from "@/lib/track";
 import type { GarmentKind } from "@/lib/garmentSizes";
 
@@ -151,10 +150,8 @@ const DO_DONT: Record<BodyType, { good: G[]; avoid: G[] }> = {
 export function BodyDoDont({ body, colors, txt, sub, bdr, acc }: { body: BodyType; colors: string[]; txt: string; sub: string; bdr: string; acc: string }) {
   const { good, avoid } = DO_DONT[body];
   const tile = (g: G, hex: string, ok: boolean, i: number) => {
-    const Wrap = ok ? "a" : "div";
-    const link = ok ? { href: getWConceptUrl(g.q ?? g.t), target: "_blank", rel: "noopener noreferrer sponsored", onClick: () => track("shop_click", { mall: "wconcept", category: "diag_body" }) } : {};
     return (
-    <Wrap key={`${g.k}-${i}`} {...link} className={ok ? "ed-zoom" : undefined} style={{ display: "block", textAlign: "center", minWidth: 0, textDecoration: "none" }}>
+    <div key={`${g.k}-${i}`} style={{ display: "block", textAlign: "center", minWidth: 0, textDecoration: "none" }}>
       <div
         style={{
           position: "relative",
@@ -170,9 +167,6 @@ export function BodyDoDont({ body, colors, txt, sub, bdr, acc }: { body: BodyTyp
         }}
       >
         <GarmentPhoto kind={g.k} hex={hex} width={ok ? 66 : 54} height={ok ? 66 : 54} />
-        {ok && (
-          <span style={{ position: "absolute", right: 4, bottom: 4, fontFamily: sans, fontSize: "9.5px", fontWeight: 700, color: "#191614", background: "rgba(255,255,255,.85)", padding: "1px 5px", borderRadius: "2px" }}>보기 →</span>
-        )}
         {!ok && (
           <svg viewBox="0 0 40 40" style={{ position: "absolute", inset: "18%", width: "64%", height: "64%" }} aria-hidden>
             <path d="M6 6 L34 34 M34 6 L6 34" stroke="#B4473C" strokeWidth="3" strokeLinecap="round" opacity=".8" />
@@ -180,12 +174,12 @@ export function BodyDoDont({ body, colors, txt, sub, bdr, acc }: { body: BodyTyp
         )}
       </div>
       <p style={{ fontFamily: sans, fontSize: "11.5px", lineHeight: 1.35, color: ok ? txt : sub, margin: "5px 0 0", wordBreak: "keep-all" }}>{g.t}</p>
-    </Wrap>
+    </div>
     );
   };
   return (
     <div>
-      <p style={{ fontFamily: sans, fontSize: "12.5px", fontWeight: 700, color: acc, margin: "0 0 8px" }}>○ 이렇게 입으면 살아나요 <span style={{ fontWeight: 400, color: sub }}>· 누르면 W컨셉에서 보기</span></p>
+      <p style={{ fontFamily: sans, fontSize: "12.5px", fontWeight: 700, color: acc, margin: "0 0 8px" }}>○ 이렇게 입으면 살아나요</p>
       <div style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: "6px" }}>
         {good.map((g, i) => tile(g, colors[i % colors.length], true, i))}
       </div>
@@ -364,16 +358,14 @@ export function kindOf(text: string): GarmentKind {
   return garmentKind(catOf(text), text);
 }
 
-/** 옷 한 칸 — 사진 + 이름, 누르면 쇼핑몰 검색 */
-function ShopTile({ name, hex, href, txt, bdr, onClick, size = 64 }: { name: string; hex: string; href: string; txt: string; sub?: string; bdr: string; onClick?: () => void; size?: number }) {
+function GarmentTile({ name, hex, txt, bdr, size = 64 }: { name: string; hex: string; txt: string; sub?: string; bdr: string; size?: number }) {
   return (
-    <a href={href} target="_blank" rel="noopener noreferrer sponsored" onClick={onClick} className="ed-zoom" style={{ display: "block", minWidth: 0, textDecoration: "none", color: txt }}>
+    <div style={{ minWidth: 0, color: txt }}>
       <span style={{ position: "relative", display: "flex", alignItems: "center", justifyContent: "center", aspectRatio: "1 / 1", background: "#F4EFE7", border: `1px solid ${bdr}`, borderRadius: "3px", overflow: "hidden" }}>
         <GarmentPhoto kind={kindOf(name)} hex={hex} pattern={garmentPattern(name)} width={size} height={size} />
-        <span style={{ position: "absolute", right: 4, bottom: 4, fontFamily: sans, fontSize: "9.5px", fontWeight: 700, color: "#191614", background: "rgba(255,255,255,.85)", padding: "1px 5px", borderRadius: "2px" }}>보기 →</span>
       </span>
       <span style={{ display: "block", fontFamily: sans, fontSize: "11.5px", lineHeight: 1.35, color: txt, marginTop: "5px", textAlign: "center", wordBreak: "keep-all" }}>{name}</span>
-    </a>
+    </div>
   );
 }
 
@@ -390,12 +382,10 @@ export function FormulaBoards({ formulas, colors, onAsk, txt, sub, bdr, acc }: {
             <p style={{ fontFamily: sans, fontSize: "11px", fontWeight: 700, color: acc, margin: "0 0 8px", letterSpacing: "0.04em" }}>공식 {fi + 1}</p>
             <div style={{ display: "grid", gridTemplateColumns: `repeat(${Math.max(3, parts.length)}, 1fr)`, gap: "6px" }}>
               {parts.map((p, i) => (
-                <ShopTile
+                <GarmentTile
                   key={p}
                   name={p}
                   hex={colors[(fi + i) % colors.length]}
-                  href={getWConceptUrl(p)}
-                  onClick={() => track("shop_click", { mall: "wconcept", category: "diag_formula" })}
                   txt={txt} sub={sub} bdr={bdr}
                   size={58}
                 />
@@ -418,7 +408,7 @@ export function FormulaBoards({ formulas, colors, onAsk, txt, sub, bdr, acc }: {
 }
 
 /** 내 컬러로 쇼핑 — 품목마다 베스트 컬러를 입힌 옷 사진, 누르면 W컨셉 검색 */
-export function ColorShop({ colorNames, hex, txt, sub, bdr }: { colorNames: string[]; hex: (n: string) => string; txt: string; sub: string; bdr: string }) {
+export function ColorOutfits({ colorNames, hex, txt, sub, bdr }: { colorNames: string[]; hex: (n: string) => string; txt: string; sub: string; bdr: string }) {
   const items = ["원피스", "블라우스", "니트", "슬랙스", "스커트", "가디건"];
   return (
     <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: "8px" }}>
@@ -426,12 +416,10 @@ export function ColorShop({ colorNames, hex, txt, sub, bdr }: { colorNames: stri
         const c = colorNames[i % colorNames.length];
         const kw = `${c} ${it}`;
         return (
-          <ShopTile
+          <GarmentTile
             key={it}
             name={kw}
             hex={hex(c)}
-            href={getWConceptUrl(kw)}
-            onClick={() => track("shop_click", { mall: "wconcept", category: "diag_color" })}
             txt={txt} sub={sub} bdr={bdr}
             size={70}
           />

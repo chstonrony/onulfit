@@ -65,11 +65,11 @@ export const singleDoubleCoat: Article = {
 
 ## 회색 코트 두 벌, 스커트와 팬츠로 입기 {#29cm-looks}
 
-오늘핏이 AI로 연출한 착장이에요. 사진이나 상품명을 누르면 29CM에서 참고한 코트의 실제 색상과 소재, 사이즈를 볼 수 있어요.
+오늘핏이 AI로 연출한 착장이에요. 두 사진 아래에 참고한 코트의 브랜드와 원문을 남겨요.
 
 {{gallery:coats}}
 
-[29CM에서 르 브랜드숍 보기](https://www.29cm.co.kr/store/brand/2187)
+
 
 ## 주말에는 중청 데님과 워커 {#weekend}
 
@@ -113,5 +113,5 @@ export const singleDoubleCoat: Article = {
 
 피팅을 마치면 평소 신는 신발까지 보이게 전신 사진을 한 장씩 남겨 보세요. 주말에는 데님과 워커가, 출근날에는 스커트와 부츠가 자연스럽게 이어지는 한 벌을 고르면 돼요.
 
-[체형별 겨울 코트 가이드](/guide/body-type-coat) · [검정 코트 출근룩과 주말룩 보기](/apply#coat-sample)`,
+[체형별 겨울 코트 가이드](/guide/body-type-coat) · [검정 코트 출근룩과 주말룩 보기](/notes/black-coat)`,
 };

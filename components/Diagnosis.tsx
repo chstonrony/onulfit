@@ -3,7 +3,6 @@
 import { useEffect, useRef, useState } from "react";
 import { toPng } from "html-to-image";
 import StoryCard from "./StoryCard";
-import ConsultCTA from "./ConsultCTA";
 import { track } from "@/lib/track";
 import SelfCheckGuide from "./SelfCheckGuide";
 import { Wordmark } from "./Editorial";
@@ -28,12 +27,10 @@ import { INSTAGRAM_URL, INSTAGRAM_HANDLE } from "@/lib/consult";
 import { BODY_GUIDE, COLOR_GUIDE, CROSS_GUIDE } from "@/lib/styleGuide";
 import { lookboardChips, CURATED_BOARDS } from "@/lib/lookboards";
 import Lookboard from "./Lookboard";
-import CompletedLook from "./CompletedLook";
-import ZigzagPicks from "./ZigzagPicks";
 import BodyQuizArt, { BODY_ART_NOTE, BODY_ART_PHOTO, prefetchBodyArt } from "./BodyQuizArt";
 import ColorQuizArt, { COLOR_ART_NOTE } from "./ColorQuizArt";
 import BeforeAfterBoard, { prefetchBA } from "./BeforeAfterBoard";
-import { BodyForms, BodyDoDont, SeasonMap, ToneCompare, SwatchBoard, FormulaBoards, ColorShop } from "./DiagnosisVisuals";
+import { BodyForms, BodyDoDont, SeasonMap, ToneCompare, SwatchBoard, FormulaBoards, ColorOutfits } from "./DiagnosisVisuals";
 
 type Step = "intro" | "body" | "half" | "color" | "result";
 
@@ -641,7 +638,7 @@ function ResultView({
           ))}
         </ul>
         <p style={{ fontFamily: sans, fontSize: "13px", fontWeight: 600, color: txt, marginBottom: "4px" }}>결의 코디 공식</p>
-        <p style={{ fontFamily: sans, fontSize: "11.5px", color: sub, marginBottom: "10px", wordBreak: "keep-all" }}>내 베스트 컬러로 입혀 봤어요. 옷을 누르면 W컨셉에서 비슷한 상품을 볼 수 있어요.</p>
+        <p style={{ fontFamily: sans, fontSize: "11.5px", color: sub, marginBottom: "10px", wordBreak: "keep-all" }}>내 베스트 컬러로 입혀 봤어요. 위아래 색이 어디에서 이어지는지 살펴보세요.</p>
         <FormulaBoards formulas={bg.formulas} colors={cg.bestColors.slice(0, 5).map(colorHex)} onAsk={onAsk} txt={txt} sub={sub} bdr={bdr} acc={acc} />
       </div>
 
@@ -668,27 +665,9 @@ function ResultView({
         </div>
       </div>
 
-      {/* 완성 코디 — 결이 큐레이션한 룩 (상품 조합) */}
-      <div id="res-look" style={{ scrollMarginTop: "16px" }}>
-        <CompletedLook color={color} body={body} vars={vars} />
-      </div>
-
-      {/* 지그재그 제휴 — 체형·퍼스널컬러·계절에 맞춰 직접 고른 실제 상품 (2026-11-12) */}
-      <div id="res-pick" style={{ ...cardStyle, scrollMarginTop: "16px" }}>
-        {kicker("PICK · 지금 입기 좋은 아이템")}
-        <ZigzagPicks body={body} color={color} txt={txt} sub={sub} bdr={bdr} acc={acc} />
-      </div>
-
-      {/* 쇼핑 — W컨셉 제휴 (내 컬러로 골라보기) */}
-      <div style={cardStyle}>
-        {kicker("SHOP · 내 컬러로 쇼핑")}
-        <p style={{ fontFamily: sans, fontSize: "13px", color: sub, lineHeight: 1.6, marginBottom: "12px", wordBreak: "keep-all" }}>
-          {cm.label} 베스트 컬러를 입혀 봤어요. 옷을 누르면 W컨셉에서 그 색 상품을 둘러볼 수 있어요.
-        </p>
-        <ColorShop colorNames={cg.bestColors.slice(0, 6)} hex={colorHex} txt={txt} sub={sub} bdr={bdr} />
-        <p style={{ fontFamily: sans, fontSize: "11px", color: sub, opacity: 0.7, lineHeight: 1.6, marginTop: "12px", wordBreak: "keep-all" }}>
-          * 제휴 마케팅의 일환으로, 위 링크를 통한 구매 시 오늘핏에 일정 수수료가 적립될 수 있어요.
-        </p>
+      <div id="res-look" style={cardStyle}>
+        {kicker("내 팔레트로 입어보기")}
+        <ColorOutfits colorNames={cg.bestColors.slice(0, 6)} hex={colorHex} txt={txt} sub={sub} bdr={bdr} />
       </div>
 
       {/* 룩북 — 핀터레스트 비주얼 레퍼런스 */}
@@ -737,17 +716,12 @@ function ResultView({
         >
           @{INSTAGRAM_HANDLE}
         </a>
-        를 태그해 주세요 · 매일 코디도 올려요
+        에서 로니의 착장과 패션 노트를 볼 수 있어요.
       </p>
 
       <button onClick={onDone} style={ctaStyle()}>
-        코디 받으러 가기
+        진단 결과 닫기
       </button>
-
-      {/* 1:1 스타일 컨설팅 예약 (수익 깔때기) */}
-      <div id="res-consult" style={{ scrollMarginTop: "16px" }}>
-        <ConsultCTA where="diagnosis" />
-      </div>
 
       {/* 오프스크린 9:16 스토리 카드 (캡처용) */}
       <div style={{ position: "fixed", left: "-9999px", top: 0, pointerEvents: "none" }} aria-hidden>
@@ -851,10 +825,7 @@ function ResultSummary({
           <p style={{ fontFamily: sans, fontSize: "12.5px", color: txt, lineHeight: 1.6, margin: 0, wordBreak: "keep-all" }}>
             {bodyMixed && <>골격은 <b>{BODY_META[runnerUp].label}</b> 특징도 함께 보여요. 두 타입이 섞인 경우가 흔해요. </>}
             {colorMixed && <>웜톤과 쿨톤 답이 엇갈렸어요. 조명·화장에 따라 셀프 진단은 흔들릴 수 있어요. </>}
-            헷갈린다면{" "}
-            <a href="/apply" onClick={() => track("consult_click", { where: "diagnosis_mixed", method: "apply" })} style={{ color: acc, fontWeight: 600 }}>
-              1:1로 직접 봐드릴게요 →
-            </a>
+            비슷한 색의 옷 두 벌을 자연광에서 번갈아 대고 안색이 어떻게 보이는지 비교해 보세요.
           </p>
         </div>
       )}
@@ -864,8 +835,7 @@ function ResultSummary({
         {[
           ["res-body", "골격 코디 가이드"],
           ["res-color", "내 컬러 팔레트"],
-          ["res-look", "추천 코디"],
-          ["res-consult", "1:1 컨설팅"],
+          ["res-look", "내 컬러 착장"],
         ].map(([id, t]) => (
           <button
             key={id}

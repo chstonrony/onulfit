@@ -37,8 +37,11 @@ const nextConfig: NextConfig = {
       permanent: false,
     });
     return [
+      { source: "/apply", destination: "/notes/black-coat", permanent: true },
+      { source: "/", has: [{ type: "query", key: "diag", value: "1" }], destination: "/self-check?diag=1", permanent: false },
+      { source: "/", has: [{ type: "query", key: "ask" }], destination: "/style-tool", permanent: false },
       promo("/go", "link", "promo"),
-      promo("/go/insta", "instagram", "social"),
+      { source: "/go/insta", destination: "/?utm_source=instagram&utm_medium=social", permanent: false },
       promo("/go/threads", "threads", "social"),
       promo("/go/kakao", "kakao", "messenger"),
       promo("/go/blog", "blog", "referral"),

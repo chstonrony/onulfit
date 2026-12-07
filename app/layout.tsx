@@ -2,7 +2,6 @@ import type { Metadata, Viewport } from "next";
 import { Inter_Tight, Fraunces, Geist, JetBrains_Mono } from "next/font/google";
 import Analytics from "@/components/Analytics";
 import KakaoInit from "@/components/KakaoInit";
-import KakaoFloat from "@/components/KakaoFloat";
 import { OG_IMAGE } from "@/lib/og";
 import "./globals.css";
 
@@ -54,13 +53,13 @@ const labelMono = JetBrains_Mono({
 const PRETENDARD ='"Pretendard Variable", Pretendard, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif';
 
 /* ── 메타데이터 ── */
-const homeTitle = "오늘 뭐 입지? 체형별 코디와 무료 스타일 자가진단 | 오늘핏";
-const homeDescription = "내일 입을 옷이 막막할 때, 가진 옷 한 벌과 갈 곳을 알려주세요. 체형·퍼스널컬러를 무료로 확인하고, 같은 검정 코트로 만든 출근룩과 주말룩을 비교해 보세요.";
+const homeTitle = "오늘핏 | 로니의 개인 패션 노트 · 데일리룩과 코디 기록";
+const homeDescription = "로니가 눈여겨본 옷의 핏과 색, 일상에서 입고 싶은 코디를 기록해요. 계절별 착장 노트와 체형·퍼스널컬러 자가진단을 함께 볼 수 있어요.";
 
 export const metadata: Metadata = {
   title: homeTitle,
   description: homeDescription,
-  keywords: ["오늘핏", "OnulFit", "패션 코디", "AI 스타일링", "여성 패션", "오늘 코디", "패션 추천", "스타일 추천", "퍼스널컬러 진단", "골격 진단", "30대 코디", "40대 코디", "50대 코디", "3050 여성 코디", "데일리룩"],
+  keywords: ["오늘핏", "로니의 패션 노트", "데일리룩", "체형별 코디", "퍼스널컬러", "패션 레퍼런스"],
   authors: [{ name: "오늘핏 OnulFit" }],
   creator: "오늘핏 OnulFit",
   metadataBase: new URL("https://onulfit.com"),
@@ -148,10 +147,9 @@ export default function RootLayout({
               "@context": "https://schema.org",
               "@type": "WebSite",
               name: "오늘핏",
-              alternateName: ["OnulFit", "오늘핏 스타일리스트"],
+              alternateName: ["OnulFit", "로니의 패션 노트"],
               url: "https://onulfit.com",
-              description:
-                "20대 후반 감성으로 입는 30~50대 여성 AI 패션 코디 · 체형·컬러 1:1 스타일 컨설팅 서비스",
+              description: homeDescription,
               inLanguage: "ko",
               sameAs: ["https://www.instagram.com/onulfit.official/", "https://blog.naver.com/chston"],
             }),
@@ -160,8 +158,6 @@ export default function RootLayout({
       </head>
       <body className="h-full">
         {children}
-        {/* 카톡 상담 — 모든 화면에 늘 떠 있는 버튼 */}
-        <KakaoFloat />
       </body>
       <KakaoInit />
       <Analytics gaId="G-01XNX2CRQD" />

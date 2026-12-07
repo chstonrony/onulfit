@@ -1,18 +1,13 @@
 import { OutfitRecommendation } from "@/lib/types";
 import ItemCard from "./ItemCard";
 import ShareButtons from "./ShareButtons";
-import ConsultCTA from "./ConsultCTA";
-import CompletedLook from "./CompletedLook";
 import OutfitBoard from "./OutfitBoard";
-import { Profile } from "@/lib/profile";
 
 interface OutfitCardProps {
   outfit: OutfitRecommendation;
-  profile?: Profile | null;
-  vars: Record<string, string>;
 }
 
-export default function OutfitCard({ outfit, profile, vars }: OutfitCardProps) {
+export default function OutfitCard({ outfit }: OutfitCardProps) {
   const LABEL: React.CSSProperties = {
     fontFamily: "var(--font-jost), sans-serif",
     fontWeight: 300,
@@ -66,17 +61,17 @@ export default function OutfitCard({ outfit, profile, vars }: OutfitCardProps) {
       {/* 아이템 그리드 */}
       <div className="space-y-4 mb-8">
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <ItemCard category="top" item={outfit.items.top} animationIndex={0} body={profile?.body} tone={profile?.color} />
-          <ItemCard category="bottom" item={outfit.items.bottom} animationIndex={1} body={profile?.body} tone={profile?.color} />
+          <ItemCard category="top" item={outfit.items.top} animationIndex={0} />
+          <ItemCard category="bottom" item={outfit.items.bottom} animationIndex={1} />
         </div>
-        <ItemCard category="outer" item={outfit.items.outer} animationIndex={2} body={profile?.body} tone={profile?.color} />
+        <ItemCard category="outer" item={outfit.items.outer} animationIndex={2} />
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <ItemCard category="shoes" item={outfit.items.shoes} animationIndex={3} body={profile?.body} tone={profile?.color} />
-          <ItemCard category="accessory" item={outfit.items.accessory} animationIndex={4} body={profile?.body} tone={profile?.color} />
+          <ItemCard category="shoes" item={outfit.items.shoes} animationIndex={3} />
+          <ItemCard category="accessory" item={outfit.items.accessory} animationIndex={4} />
         </div>
         {/* AI 생성 표시(인공지능기본법) + 제휴 링크 안내(공정위 추천·보증 지침: 링크 가까이) */}
         <p style={{ fontSize: "11px", lineHeight: 1.6, color: "var(--t-sub)", margin: 0, wordBreak: "keep-all" }}>
-          * AI가 만든 참고용 코디예요. 옷 사진은 비슷한 실제 상품이고, W CONCEPT 링크와 지그재그 추천 상품 링크는 제휴 링크라 구매 시 오늘핏에 수수료가 적립될 수 있어요.
+          AI가 만든 참고용 코디예요.
         </p>
       </div>
 
@@ -108,14 +103,6 @@ export default function OutfitCard({ outfit, profile, vars }: OutfitCardProps) {
           </div>
         </div>
       </div>
-
-      {/* W컨셉 완성 코디 (실사 상품 사진 + 가격 + 구매링크) */}
-      <div className="mt-8">
-        <CompletedLook color={profile?.color ?? ""} body={profile?.body ?? ""} vars={vars} />
-      </div>
-
-      {/* 1:1 스타일 컨설팅 예약 (수익 깔때기) */}
-      <ConsultCTA where="outfit" />
 
       {/* 공유 버튼 */}
       <ShareButtons situation={outfit.situation} outfit={outfit.items.top.name} />

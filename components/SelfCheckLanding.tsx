@@ -9,7 +9,6 @@ import { getProfile, BODY_META, COLOR_META, type Profile } from "@/lib/profile";
 import { track } from "@/lib/track";
 import dynamic from "next/dynamic";
 import SelfCheckGuide from "./SelfCheckGuide";
-import ConsultCTA from "./ConsultCTA";
 import { Wordmark, SectionHead, Reveal, BlockButton } from "./Editorial";
 
 /* 자가진단 화면은 따로 받고, 첫 화면이 뜬 뒤 쉬는 시간에 미리 받아 둔다 (app/page.tsx 와 같음) */
@@ -40,6 +39,10 @@ export default function SelfCheckLanding() {
 
   useEffect(() => {
     setProfile(getProfile());
+    if (new URLSearchParams(window.location.search).get("diag") === "1") {
+      setOpen(true);
+      window.history.replaceState(null, "", "/self-check");
+    }
   }, []);
 
   const start = (where: string) => {
@@ -56,7 +59,7 @@ export default function SelfCheckLanding() {
   return (
     <div className="theme-root" style={{ ...(vars as React.CSSProperties), minHeight: "100dvh", backgroundColor: "var(--t-bg)" }}>
       {open && (
-        <Diagnosis vars={vars} onComplete={(p) => setProfile(p)} onClose={() => setOpen(false)} onAsk={(q) => { window.location.href = `/?ask=${encodeURIComponent(q)}`; }} />
+        <Diagnosis vars={vars} onComplete={(p) => setProfile(p)} onClose={() => setOpen(false)} onAsk={(q) => { window.location.href = `/style-tool?ask=${encodeURIComponent(q)}`; }} />
       )}
 
       <main style={{ maxWidth: "760px", margin: "0 auto", padding: "16px 20px 64px" }}>
@@ -96,7 +99,7 @@ export default function SelfCheckLanding() {
             <span style={{ fontFamily: sans, fontSize: "13px", color: "var(--t-txt)", wordBreak: "keep-all" }}>
               내 결과 · <b>{BODY_META[profile.body].label}</b> × <b>{COLOR_META[profile.color].label}</b>
             </span>
-            <Link href="/" style={{ flexShrink: 0, fontFamily: sans, fontSize: "12.5px", color: "var(--t-acc)", textDecoration: "none" }}>
+            <Link href="/style-tool" style={{ flexShrink: 0, fontFamily: sans, fontSize: "12.5px", color: "var(--t-acc)", textDecoration: "none" }}>
               코디 받기 →
             </Link>
           </div>
@@ -137,9 +140,6 @@ export default function SelfCheckLanding() {
         </Reveal>
 
         <div style={{ marginTop: "28px" }}>{startBtn("self_check_bottom")}</div>
-
-        {/* 1:1 진단 */}
-        <ConsultCTA where="self_check" />
 
         {/* 더 읽기 */}
         <section style={{ marginTop: "44px", borderTop: "1px solid var(--t-txt)", paddingTop: "10px" }}>
